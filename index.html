@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="icon" type="image/svg+xml" href="./bunni.svg" />
 <title>playing</title>
 
 <style>
@@ -88,8 +89,14 @@ left:425px;
 cursor:pointer;
 z-index:10000;
 width: 77px;
+transition: 0.2s;
 }
-
+.play-icon.click{
+    transform: scale(1.05);
+}
+.play-icon.pause{
+    transform: scale(1.00);
+}
 
 </style>
 </head>
@@ -130,10 +137,13 @@ playIcon.addEventListener("click", () => {
 if(song.paused){
 song.play()
 vinyl.classList.add("spin")
+playIcon.classList.add("click")
 playIcon.src = "pause.png"
+
 }else{
 song.pause()
 vinyl.classList.remove("spin")
+playIcon.classList.remove("click")
 playIcon.src = "play.png"
 }
 })
